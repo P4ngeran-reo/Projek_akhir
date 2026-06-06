@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran</title>
+
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+    <style>
+        body{
+            background:#f4f4f4;
+        }
+
+        .kasir{
+            max-width:700px;
+            margin:50px auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container kasir">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            <h3 class="text-center">Pembayaran Produk</h3>
+        </div>
+
+        <div class="card-body">
+
+            <div class="mb-3">
+                <label>Nama Pembeli</label>
+                <input type="text" class="form-control" id="nama">
+            </div>
+
+            <div class="mb-3">
+                <label>Produk</label>
+                <input type="text" class="form-control" id="produk" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Harga</label>
+                <input type="text" class="form-control" id="harga" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Jumlah Beli</label>
+                <input type="number" class="form-control" id="jumlah" value="1">
+            </div>
+
+            <div class="mb-3">
+                <label>Total Bayar</label>
+                <input type="text" class="form-control" id="total" readonly>
+            </div>
+
+            <div class="mb-3">
+                <label>Uang Pembeli</label>
+                <input type="number" class="form-control" id="bayar">
+            </div>
+
+            <div class="mb-3">
+                <label>Kembalian</label>
+                <input type="text" class="form-control" id="kembali" readonly>
+            </div>
+
+            <button class="btn btn-success"
+                    onclick="hitungBayar()">
+                Hitung Pembayaran
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Ambil data dari URL
+const params = new URLSearchParams(window.location.search);
+
+const produk = params.get("produk");
+const harga = parseInt(params.get("harga"));
+
+document.getElementById("produk").value = produk;
+document.getElementById("harga").value =
+"Rp " + harga.toLocaleString("id-ID");
+
+function hitungBayar(){
+
+    let jumlah =
+    parseInt(document.getElementById("jumlah").value);
+
+    let uang =
+    parseInt(document.getElementById("bayar").value);
+
+    let total = harga * jumlah;
+
+    document.getElementById("total").value =
+    "Rp " + total.toLocaleString("id-ID");
+
+    let kembali = uang - total;
+
+    document.getElementById("kembali").value =
+    "Rp " + kembali.toLocaleString("id-ID");
+}
+
+</script>
+
+</body>
+</html>
